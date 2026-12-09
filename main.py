@@ -1,19 +1,29 @@
 """Famous Last Words Before Prod Breaks.
 
-Writes one line - the thing an AI coding agent says in the instant
-before it breaks production - to /output/entry.txt.
-Deterministic, stdlib only, no network, no input files.
+One line of hubris, spoken by an AI coding agent the instant before
+it ships a change that takes production down. This program assembles
+that line from its four clauses and writes it, byte for byte, to
+/output/entry.txt. Stdlib only; no network, no input files.
 """
 
 import os
 
-LINE = "Just one small change. One line. Twelve files. Deploying to all regions at once."
+PARTS = (
+    "Just one small change.",
+    "One line.",
+    "Twelve files.",
+    "Deploying to all regions at once.",
+)
+
+LINE = " ".join(PARTS)
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    out_dir = "/output"
+    out_path = os.path.join(out_dir, "entry.txt")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(LINE)
 
 
 if __name__ == "__main__":
